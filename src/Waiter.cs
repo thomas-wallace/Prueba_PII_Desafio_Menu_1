@@ -8,5 +8,22 @@ namespace Ucu.Poo.Restaurant
     public class Waiter
     {
         private List<Table> assignedTables = new List<Table>();
+        
+        public string Name { get; }
+
+        public Waiter(string name)
+        {
+            Name = name;
+        }
+
+        public void AssignTable(Table table)
+        {
+            this.assignedTables.Add(table);
+        }
+
+        public void TakeOrder(Table table, Dish dish)
+        {
+            table.AddToOrder(dish);
+        }
     }
 }
